@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Infinite Scroll Menu</title>
+    <script>
+      window.external.SetLocalProperty("prop:Browser60fps", "1");
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@kfonts/nanum-square-round/index.css"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        /* width: 430px; */
+        background: transparent;
+        overflow: hidden;
+        font-family: "NanumSquareRound", sans-serif;
+        font-weight: 800;
+      }
+
+      .menu-container {
+        /* width: 430px; */
+        overflow: visible;
+        position: relative;
+        margin-left: 5px;
+      }
+
+      .menu-list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .menu-item {
+        font-size: 34px;
+        white-space: nowrap;
+        padding-top: 6px;
+        display: flex;
+        align-items: center; /* <-- add this */
+        gap: 10px;
+      }
+
+      .pricex {
+        color: #c94f7c; /* deep pink fill */
+        text-shadow:
+          -1px -1px 0 #fffcff,
+          1px -1px 0 #fffcff,
+          -1px 1px 0 #fffcff,
+          1px 1px 0 #fffcff,
+          0 0 2px rgba(255, 255, 255, 0.2),
+          0 0 4px rgba(255, 254, 255, 0.25);
+      }
+
+      .price {
+        color: #c94f7c; /* deep pink fill */
+        text-shadow:
+          -2px -2px 0 #fffcff,
+          2px -2px 0 #fffcff,
+          -2px 2px 0 #fffcff,
+          2px 2px 0 #fffcff,
+          -2px 0px 0 #fffcff,
+          2px 0px 0 #fffcff,
+          0px -2px 0 #fffcff,
+          0px 2px 0 #fffcff,
+          0 0 2px rgba(255, 255, 255, 0.2),
+          0 0 4px rgba(255, 254, 255, 0.25);
+      }
+
+      .namex {
+        margin-left: 5px;
+        color: #bfb1ff;
+        text-shadow:
+          -2px -2px 0 #000,
+          /* top-left */ 2px -2px 0 #000,
+          /* top-right */ -2px 2px 0 #000,
+          /* bottom-left */ 2px 2px 0 #000,
+          /* bottom-right */ -2px 0px 0 #000,
+          /* left */ 2px 0px 0 #000,
+          /* right */ 0px -2px 0 #000,
+          /* top */ 0px 2px 0 #000; /* bottom */
+      }
+
+      .namex {
+        margin-left: 5px;
+        color: #fff; /* white fill */
+        text-shadow:
+          -2px -2px 0 #000,
+          /* top-left */ 2px -2px 0 #000,
+          /* top-right */ -2px 2px 0 #000,
+          /* bottom-left */ 2px 2px 0 #000,
+          /* bottom-right */ -2px 0px 0 #000,
+          /* left */ 2px 0px 0 #000,
+          /* right */ 0px -2px 0 #000,
+          /* top */ 0px 2px 0 #000; /* bottom */
+      }
+
+      .name {
+        margin-left: 5px;
+        color: #fff; /* white fill */
+        text-shadow:
+          -3px -3px 0 #000,
+          3px -3px 0 #000,
+          -3px 3px 0 #000,
+          3px 3px 0 #000,
+          -3px 0px 0 #000,
+          3px 0px 0 #000,
+          0px -3px 0 #000,
+          0px 3px 0 #000;
+      }
+
+      .title-name {
+        font-style: italic;
+      }
+
+      .new {
+        color: #b11226; /* rose red */
+        font-size: 0.9em;
+        margin-left: 10px;
+        letter-spacing: 1px;
+        text-shadow:
+          -1px -1px 0 #fff,
+          1px -1px 0 #fff,
+          -1px 1px 0 #fff,
+          1px 1px 0 #fff;
+        padding-bottom: 5px;
+        animation: pulse 1.2s infinite;
+        /* animation: blink 1s steps(1, end) infinite; */
+      }
+
+      .newx {
+        color: #b11226; /* rose red */
+        font-size: 0.9em;
+        margin-left: 10px;
+        letter-spacing: 1px;
+        text-shadow:
+          -2px -2px 0 #fff,
+          2px -2px 0 #fff,
+          -2px 2px 0 #fff,
+          2px 2px 0 #fff,
+          -2px 0px 0 #fff,
+          2px 0px 0 #fff,
+          0px -2px 0 #fff,
+          0px 2px 0 #fff;
+        padding-bottom: 5px;
+        /* animation: pulse 1.2s infinite; */
+        animation: blink 1s steps(1, end) infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .rec {
+        color: orange;
+        font-size: 0.8em;
+        margin-left: 10px;
+        letter-spacing: 1px;
+        font-style: italic;
+        text-shadow:
+          -2px -2px 0 #000,
+          2px -2px 0 #000,
+          -2px 2px 0 #000,
+          2px 2px 0 #000;
+        padding-bottom: 5px;
+        animation: sizzle 0.7s infinite alternate;
+      }
+
+      @keyframes sizzle {
+        0% {
+          opacity: 1;
+          filter: brightness(1);
+        }
+        20% {
+          opacity: 0.93;
+          filter: brightness(1.1);
+        }
+        40% {
+          opacity: 0.87;
+          filter: brightness(1.22);
+        }
+        60% {
+          opacity: 0.87;
+          filter: brightness(1.22);
+        }
+        80% {
+          opacity: 0.93;
+          filter: brightness(1.1);
+        }
+        100% {
+          opacity: 1;
+          filter: brightness(1);
+        }
+      }
+
+      @media (max-width: 430px) {
+        html,
+        body {
+          width: 100%;
+          height: 100%;
+        }
+        .menu-container {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="menu-container">
+      <div class="menu-list" id="menu"></div>
+    </div>
+
+    <script>
+      // -------------------------------------------------------
+      // GOOGLE SHEETS CONFIG
+      // Replace the URL below with your published CSV link:
+      // In Google Sheets → File → Share → Publish to web
+      // → Select your sheet → CSV format → Copy link
+      // -------------------------------------------------------
+      const SHEET_CSV_URL =
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vSo-zje1qkT-ohA1ytKBcD0_51OyVp3Vy9XFf3K2tenZ7LPz65k1EZhsme513FdAg/pub?gid=2036760252&single=true&output=csv";
+
+      // -------------------------------------------------------
+      // CSV PARSER
+      // Expected columns (row 1 = headers):
+      //   Type | Name | Price | New | Rec
+      //
+      // Type values:
+      //   item    — normal menu item (price + name + optional badges)
+      //   title   — section header (name only, no price)
+      //   ladder  — price only row (no name)
+      //   divider — blank spacer row
+      //
+      // New  — type "yes" to show the NEW badge, leave blank otherwise
+      // Rec  — type "yes" to show the 추천 badge, leave blank otherwise
+      // -------------------------------------------------------
+      function parseCSV(text) {
+        const lines = text.trim().split("\n");
+        if (lines.length < 2) return [];
+        const headers = lines[0]
+          .split(",")
+          .map((h) => h.trim().toLowerCase().replace(/\r/g, ""));
+        const rows = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = [];
+          let cur = "",
+            inQ = false;
+          for (let c = 0; c < lines[i].length; c++) {
+            const ch = lines[i][c];
+            if (ch === '"') {
+              inQ = !inQ;
+            } else if (ch === "," && !inQ) {
+              cols.push(cur.trim());
+              cur = "";
+            } else {
+              cur += ch;
+            }
+          }
+          cols.push(cur.trim().replace(/\r/g, ""));
+          const row = {};
+          headers.forEach((h, idx) => {
+            row[h] = cols[idx] || "";
+          });
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function renderItems(items) {
+        const menu = document.getElementById("menu");
+        menu.innerHTML = "";
+        items.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "menu-item";
+          const type = (item.type || "").trim().toLowerCase();
+          const name = (item.name || "").trim();
+          const price = (item.price || "").trim();
+          const isNew = item.new && item.new.trim().toLowerCase() === "yes";
+          const isRec = item.rec && item.rec.trim().toLowerCase() === "yes";
+
+          if (type === "divider") {
+            div.innerHTML = `<span style="display:block; height:25px;"></span>`;
+          } else if (type === "title") {
+            div.innerHTML = `<span class="name title-name">${name}</span>`;
+          } else if (type === "ladder") {
+            div.innerHTML = `<span class="price">${price}</span>`;
+          } else {
+            // Default: item
+            div.innerHTML = `
+              <span class="price">${price}</span>
+              <span class="name">${name}</span>
+              ${isNew ? `<span class="new">new</span>` : ""}
+              ${isRec ? `<span class="rec">추천</span>` : ""}
+            `;
+          }
+          menu.appendChild(div);
+        });
+      }
+
+      async function loadMenu() {
+        try {
+          const res = await fetch(SHEET_CSV_URL);
+          if (!res.ok) throw new Error("Fetch failed");
+          const text = await res.text();
+          const rows = parseCSV(text);
+          renderItems(rows);
+        } catch (e) {
+          console.error("Failed to load menu:", e);
+          document.getElementById("menu").innerHTML =
+            `<div style="color:red;padding:20px;">메뉴를 불러오지 못했습니다.</div>`;
+        }
+      }
+
+      loadMenu();
+    </script>
+  </body>
+</html>
